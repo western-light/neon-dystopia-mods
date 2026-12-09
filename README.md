@@ -1,6 +1,6 @@
 # Neon Dystopia mods
 
-Everything you need to make mods for Neon Dystopia: this guide, a small Unity editor script, and three example mods.
+Everything you need to make mods for Neon Dystopia: this guide, a small Unity editor script, and four example mods.
 
 If you just want to see a mod working, copy `Samples/boot-prints` into your `Mods` folder (see below), open the game, turn it on in the **Mods** screen and restart. Footprints in puddles now look like boot treads.
 
@@ -108,9 +108,35 @@ JSON files in `Data/` (subfolders are fine) each hold one entry or a list of the
 
 Any id you add (`contentId`, `buffId`, the `id` of a character, skin, room or lore archive) also starts with `my-mod.`, and has to be new.
 
-Field names are the ones Unity saves, so open the game's `.asset` files if you're unsure. A new weapon or pickup shows up in shops and chests that already sell things of its kind, following its `storeSpawnProbability` and `treasureSpawnProbability`. Set the probability to 0 to keep it out.
+Field names are those of the C# classes. To look them up, open `NeonDystopia.Game.dll` (in `<Game>_Data/Managed`) in a decompiler such as ILSpy. A wrong name shows up as a warning on your mod in the Mods screen. A new weapon or pickup shows up in shops and chests that already sell things of its kind, following its `storeSpawnProbability` and `treasureSpawnProbability`. Set the probability to 0 to keep it out.
 
 `Samples/salvage` creates a weapon, a buff and the pickup that gives it.
+
+### Copying a prefab
+
+An enemy is a prefab with some twenty components on it, so you don't build one from scratch. You copy one of the game's and change what you need:
+
+```json
+{
+  "create": "prefab",
+  "from": "Prefabs/Enemies/Enemy2",
+  "path": "Prefabs/Enemies/my-mod.diver",
+  "components": {
+    "NeonDystopia.Enemies.EnemyHealth": { "health": 16, "maxHealth": 16 },
+    "NeonDystopia.Enemies.EnemyMovement": { "speed": 1.5 }
+  },
+  "renderers": { ".": { "sprite": "bundle:my-mod/diver.png" } },
+  "clips": { "E2_wf": "bundle:my-mod/diver_down" }
+}
+```
+
+- `components` sets fields on the game's scripts, on the prefab or one of its children. Set `health` and `maxHealth` together, or the enemy spawns with the old amount.
+- `renderers` changes the `sprite` or `material` of a sprite renderer. The key is the child's name, or `.` for the prefab itself.
+- `clips` swaps animation clips by name. The animator stays the game's, so the states and their timing don't change. If you get a name wrong, the warning lists the right ones.
+
+Copies work over the network like the original. The walk clips of the three enemies are `E1_wf`, `E1_wb`, `E1_wl`, `E1_wr` (front, back, left, right), then `E2_` and `E3_`. They animate the `Sprite` of the `SpriteRenderer` on the prefab itself, loop, and last 0.67 s.
+
+Enemies show up once a biome lists them, in its `enemies`. To add yours to the city, `append` it to `Dungeon/Biomes/Biome1`. To make a biome, create a `NeonDystopia.World.BiomeData` from that one and `insert` it into the `biomes` of `Dungeon/Biomes/BiomeCatalog`, in the order they're played. `Samples/flooded-depot` does both.
 
 ### Changing the game's content
 
@@ -156,7 +182,20 @@ For anything that needs Unity itself, you build an asset bundle:
 5. Put Unity assets in `Assets/ModContent/`. Anything in `Assets/ModContent/Resources/` replaces or adds the game asset at that path.
 6. **Neon Dystopia > Build bundles** builds for Windows, Linux and macOS, into `Mod/Bundles/`. You need each platform's build support module. Unity has to switch the project to each platform in turn, so a build takes a while. The script puts your platform back at the end. Players on a platform you didn't build for still get the mod, just without the bundle, and the Mods screen warns them.
 
-For materials, use URP 2D's sprite materials (same URP version as the game) or your own. The game's own shaders can't be used from a bundle for now.
+Set up tiles, layers and sorting layers like the game's: sprites at 24 pixels per unit with point filtering, 24x24 tiles, and `Samples/flooded-depot/ProjectSettings/TagManager.asset` for the layers. Wall tiles that connect to each other use `RuleTile`, from the 2D Tilemap Extras package (9.0.1).
+
+### Using the game's materials
+
+A bundle can't contain the game's shaders, but your prefabs can still use its materials. Make an empty material at the game's path under `Assets/GameMaterials/`, say `Assets/GameMaterials/Materials/VFX/M_NeonTube.mat`, and put it on your renderers. Leave it on any shader, it won't look right in your project. When the game loads your bundle, it turns that material into its own `Materials/VFX/M_NeonTube`.
+
+Some useful ones:
+
+- `Materials/Mat_SpriteLitArtSnap`: characters and enemies, lit, snapped to the pixel grid
+- `Materials/VFX/M_SpriteUnlit`: sprites that ignore lighting (LEDs, screens)
+- `Materials/VFX/M_NeonTube`: neon tubes
+- `Materials/VFX/Decor/M_DecorSteam`, `Materials/VFX/Decor/M_DecorSpark`: decor particles
+
+URP's own sprite materials work without any of this, as long as you use the game's URP version (17.6.0). The materials of the game's cosmetics can't be used.
 
 ## Code
 
@@ -189,6 +228,8 @@ Code runs with the same rights as the game, so players are asked before a mod wi
 
 `Samples/more-tips` is a complete code mod. Compile it with its `build.sh`, which uses the C# compiler that comes with Unity (the variables it needs are at the top of the script). We've only run it on Linux. On other systems, a .NET Standard 2.1 class library that references the game's `Managed` DLLs and `0Harmony.dll` does the same job.
 
+If you build your mod on a machine without the game, each game version's own assemblies are attached to a [release](https://github.com/western-light/neon-dystopia-mods/releases) of this repository, with PurrNet and Harmony. Unity's assemblies aren't in there: take them from your editor and your project's packages.
+
 ## Multiplayer
 
 **Gameplay** mods have to match for everyone in a lobby: same id, same version, same files. The lobby lists them. When someone joins without one of them, the game offers to download it from the Workshop, checks it against the host's copy, and restarts into a profile just for that lobby. Their usual mod list is left alone.
@@ -208,6 +249,7 @@ With a gameplay mod, or any mod with code, progression goes to a separate save (
 
 - `boot-prints` (client): two replaced sprites, nothing else.
 - `salvage` (gameplay): a weapon and a stim pickup created with `from`, a damage patch on the Plasma Gun, English and French text.
+- `flooded-depot` (gameplay, with a bundle): a short biome at the start of a run, with its own floor, walls and a wall pump, and an enemy copied from the game with new animations. It's a whole Unity project laid out as described above, and the mod itself is the `Mod/` folder. Only the Linux bundles are in the repository: on Windows or macOS, open the project with Unity 6000.6.4f1, add `NeonModKit.cs` to `Assets/Editor/` and build them.
 - `more-tips` (gameplay, with code): a `/tip` chat command and a Harmony patch that puts a tip back on the death screen, with text read through `L.Get`. It's a gameplay mod only because patching the game's code requires it.
 
 ## License

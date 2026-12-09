@@ -1,0 +1,75 @@
+[
+  {
+    "create": "prefab",
+    "from": "Prefabs/Enemies/Enemy2",
+    "path": "Prefabs/Enemies/flooded-depot.diver",
+    "components": {
+      "NeonDystopia.Enemies.EnemyHealth": { "health": 16, "maxHealth": 16 },
+      "NeonDystopia.Enemies.EnemyMovement": { "speed": 1.5 },
+      "NeonDystopia.Enemies.ShootGun": { "damage": 4, "fireRate": 0.8 }
+    },
+    "renderers": { ".": { "sprite": "bundle:flooded-depot/diver.png" } },
+    "clips": {
+      "E2_wf": "bundle:flooded-depot/diver_down",
+      "E2_wb": "bundle:flooded-depot/diver_up",
+      "E2_wl": "bundle:flooded-depot/diver_left",
+      "E2_wr": "bundle:flooded-depot/diver_right"
+    }
+  },
+  {
+    "create": "NeonDystopia.World.BiomeData",
+    "from": "Dungeon/Biomes/Biome1",
+    "path": "Dungeon/Biomes/flooded-depot.depot",
+    "values": {
+      "biomeName": "Flooded Depot",
+      "soloFloorCount": 2,
+      "floorCount": 4,
+      "floorTiles": {
+        "tiles": [
+          { "tile": "bundle:flooded-depot/floor_slab", "probability": 0.65 },
+          { "tile": "bundle:flooded-depot/floor_bolted", "probability": 0.2 },
+          { "tile": "bundle:flooded-depot/floor_cracked", "probability": 0.06 },
+          { "tile": "bundle:flooded-depot/floor_drain", "probability": 0.05 },
+          { "tile": "bundle:flooded-depot/floor_rust", "probability": 0.04 }
+        ]
+      },
+      "wallTiles": { "tiles": [{ "tile": "bundle:flooded-depot/wall", "probability": 1 }] },
+      "wallDecorations": [
+        {
+          "id": "pump",
+          "instancePrefab": "bundle:flooded-depot/pump.prefab",
+          "placement": "HorizontalInterior",
+          "sizeInCells": [2, 2],
+          "probability": 1,
+          "minSameDecorationDistance": 10
+        },
+        {
+          "id": "breach",
+          "instancePrefab": "Prefabs/Decor/Deco_WallBreach",
+          "placement": "HorizontalInterior",
+          "sizeInCells": [2, 2],
+          "probability": 0.5,
+          "minSameDecorationDistance": 24
+        },
+        {
+          "id": "steam_pipe",
+          "instancePrefab": "Prefabs/Decor/Deco_SteamPipe",
+          "placement": "Vertical",
+          "sizeInCells": [1, 2],
+          "flipOnRightWall": true,
+          "minSameDecorationDistance": 20
+        }
+      ],
+      "puddleDensity": 0.09,
+      "puddleWaterColor": "#5F7A52",
+      "enemies": [
+        { "prefab": "Prefabs/Enemies/flooded-depot.diver", "spawnWeight": 4 },
+        { "prefab": "Prefabs/Enemies/Enemy1", "spawnWeight": 2 }
+      ]
+    }
+  },
+  {
+    "patch": "Dungeon/Biomes/BiomeCatalog",
+    "insert": { "biomes": { "index": 0, "items": ["Dungeon/Biomes/flooded-depot.depot"] } }
+  }
+]

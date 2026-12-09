@@ -1,0 +1,9 @@
+{
+  "id": "flooded-depot",
+  "name": "Flooded Depot",
+  "version": "1.0.0",
+  "authors": ["Western Light Studio"],
+  "description": "A short flooded biome at the start of the run, patrolled by divers nobody ever called back up.",
+  "gameVersion": ">=0.0.739",
+  "scope": "gameplay"
+}

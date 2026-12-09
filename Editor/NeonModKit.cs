@@ -15,6 +15,9 @@ namespace NeonDystopiaModKit
         // Everything in here goes into the bundle. ModContent/Resources/ mirrors the game's Resources paths.
         const string ContentFolder = "Assets/ModContent";
         const string ResourcesFolder = ContentFolder + "/Resources/";
+        // Stand-ins for the game's materials, at the game's path: Assets/GameMaterials/Materials/Foo.mat becomes the
+        // game's Materials/Foo when the bundle loads. Their own shader and settings don't matter.
+        const string GameMaterialsFolder = "Assets/GameMaterials/";
 
         // The game looks for Bundles/<BuildTarget name>/.
         static readonly BuildTarget[] Platforms =
@@ -54,7 +57,10 @@ namespace NeonDystopiaModKit
                 Debug.LogWarning($"Nothing to build: {ContentFolder} is missing or empty.");
                 return;
             }
-            var bundle = new AssetBundleBuild { assetBundleName = manifest.id, assetNames = assets.ToArray() };
+            var materials = UsedGameMaterials(assets);
+            var everything = new List<string>(assets);
+            everything.AddRange(materials);
+            var bundle = new AssetBundleBuild { assetBundleName = manifest.id, assetNames = everything.ToArray() };
 
             // Building for another platform switches the whole project to it. Start with the active one, and switch
             // back once done.
@@ -65,7 +71,7 @@ namespace NeonDystopiaModKit
             try
             {
                 foreach (var platform in platforms)
-                    BuildFor(platform, bundle, manifest.id, assets);
+                    BuildFor(platform, bundle, manifest.id, assets, materials);
             }
             finally
             {
@@ -74,7 +80,8 @@ namespace NeonDystopiaModKit
             }
         }
 
-        static void BuildFor(BuildTarget platform, AssetBundleBuild bundle, string id, List<string> assets)
+        static void BuildFor(BuildTarget platform, AssetBundleBuild bundle, string id, List<string> assets,
+            List<string> materials)
         {
             if (!BuildPipeline.IsBuildTargetSupported(BuildTargetGroup.Standalone, platform))
             {
@@ -100,7 +107,9 @@ namespace NeonDystopiaModKit
                 return;
             }
 
-            File.WriteAllText(Path.Combine(output, id + ".paths.json"), ResourcePaths(assets));
+            File.WriteAllText(Path.Combine(output, id + ".paths.json"), GamePaths(assets, ResourcesFolder));
+            if (materials.Count > 0)
+                File.WriteAllText(Path.Combine(output, id + ".materials.json"), GamePaths(materials, GameMaterialsFolder));
             Debug.Log($"{platform}: built '{id}' with {assets.Count} assets.");
         }
 
@@ -127,14 +136,24 @@ namespace NeonDystopiaModKit
             return assets;
         }
 
+        // The game can only find a stand-in by name, so the ones our assets use have to be listed in the bundle.
+        static List<string> UsedGameMaterials(List<string> assets)
+        {
+            var materials = new List<string>();
+            foreach (string path in AssetDatabase.GetDependencies(assets.ToArray(), true))
+                if (path.StartsWith(GameMaterialsFolder, StringComparison.Ordinal) && path.EndsWith(".mat", StringComparison.Ordinal))
+                    materials.Add(path);
+            return materials;
+        }
+
         // Unity lower-cases asset names inside a bundle, so we write down the real game path of each one.
-        static string ResourcePaths(List<string> assets)
+        static string GamePaths(List<string> assets, string folder)
         {
             var lines = new List<string>();
             foreach (string asset in assets)
             {
-                if (!asset.StartsWith(ResourcesFolder, StringComparison.Ordinal)) continue;
-                string gamePath = asset.Substring(ResourcesFolder.Length);
+                if (!asset.StartsWith(folder, StringComparison.Ordinal)) continue;
+                string gamePath = asset.Substring(folder.Length);
                 gamePath = gamePath.Substring(0, gamePath.Length - Path.GetExtension(gamePath).Length);
                 lines.Add($"  \"{Escape(gamePath)}\": \"{Escape(asset.ToLowerInvariant())}\"");
             }

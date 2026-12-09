@@ -1,1 +1,14 @@
 Samples/*/Assemblies/
+# Unity projects: everything the editor regenerates
+Samples/*/Library/
+Samples/*/Temp/
+Samples/*/Logs/
+Samples/*/UserSettings/
+Samples/*/Assets/Editor/
+Samples/*/Assets/Editor.meta
+Samples/*/Assets/*.asset
+Samples/*/Assets/*.asset.meta
+Samples/*/Packages/packages-lock.json
+Samples/*/ProjectSettings/*
+!Samples/*/ProjectSettings/ProjectVersion.txt
+!Samples/*/ProjectSettings/TagManager.asset

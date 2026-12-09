@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 3
+  tags:
+  - MainPlayer
+  - BulletsParent
+  - Enemy
+  - Shop
+  - MainPlayerDataUI
+  - OtherPlayerDataUI
+  - BulletPassThrough
+  - BossHealthUI
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - Player
+  - Water
+  - UI
+  - Interactive Tiles
+  - Wall Tiles
+  - Enemy
+  - PickableItems
+  - Tomb
+  - RoomDoor
+  - BossRoomDoor
+  - Bullet
+  - EnemyPhysics
+  - ProjectileBarrier
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Floor
+    uniqueID: 3282249207
+    locked: 0
+  - name: Wall
+    uniqueID: 218206953
+    locked: 0
+  - name: Decors
+    uniqueID: 223210011
+    locked: 0
+  - name: Tomb
+    uniqueID: 1659080327
+    locked: 0
+  - name: Perso
+    uniqueID: 1665758603
+    locked: 0
+  - name: Weapons
+    uniqueID: 3512539927
+    locked: 0
+  - name: Particles
+    uniqueID: 1530849159
+    locked: 0
+  m_RenderingLayers:
+  - Default
+  m_MigratedRenderPipelines: []

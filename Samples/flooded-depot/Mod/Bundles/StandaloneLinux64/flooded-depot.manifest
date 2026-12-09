@@ -1,0 +1,68 @@
+ManifestFileVersion: 0
+UnityVersion: 6000.6.4f1
+CRC: 34278044
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 22ce76d8ffdd8f72b2615377f1d35d17
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: deffce6a1b9970e12cbd2181fc3062ac
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 373dbd92f756147d4ec08ea998c83076
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 28
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+- Class: 74
+  Script: {instanceID: 0}
+- Class: 114
+  Script: {fileID: 11500000, guid: 9d1514134bc4fbd41bb739b1b9a49231, type: 3}
+- Class: 114
+  Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
+- Class: 115
+  Script: {instanceID: 0}
+- Class: 212
+  Script: {instanceID: 0}
+- Class: 213
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers:
+- AssemblyName: Unity.2D.Tilemap.Extras
+  ClassName: UnityEngine.RuleTile/TilingRule
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Color
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Matrix4x4
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Vector2
+- AssemblyName: UnityEngine.CoreModule
+  ClassName: UnityEngine.Vector3Int
+Assets:
+- Assets/ModContent/Animations/diver_down.anim
+- Assets/ModContent/Textures/pump.png
+- Assets/ModContent/Prefabs/pump.prefab
+- Assets/ModContent/Textures/diver.png
+- Assets/ModContent/Textures/pump_light.png
+- Assets/ModContent/Tiles/floor_cracked.asset
+- Assets/GameMaterials/Materials/VFX/M_SpriteUnlit.mat
+- Assets/ModContent/Tiles/floor_bolted.asset
+- Assets/ModContent/Animations/diver_left.anim
+- Assets/ModContent/Tiles/floor_drain.asset
+- Assets/GameMaterials/Materials/Mat_SpriteLitArtSnap.mat
+- Assets/ModContent/Textures/walls.png
+- Assets/ModContent/Animations/diver_up.anim
+- Assets/ModContent/Tiles/wall.asset
+- Assets/ModContent/Animations/diver_right.anim
+- Assets/ModContent/Tiles/floor_slab.asset
+- Assets/ModContent/Textures/floor.png
+- Assets/ModContent/Tiles/floor_rust.asset
+Dependencies: []
