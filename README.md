@@ -209,3 +209,9 @@ With a gameplay mod, or any mod with code, progression goes to a separate save (
 - `boot-prints` (client): two replaced sprites, nothing else.
 - `salvage` (gameplay): a weapon and a stim pickup created with `from`, a damage patch on the Plasma Gun, English and French text.
 - `more-tips` (gameplay, with code): a `/tip` chat command and a Harmony patch that puts a tip back on the death screen, with text read through `L.Get`. It's a gameplay mod only because patching the game's code requires it.
+
+## License
+
+Everything in this repository is under [MIT No Attribution](LICENSE): copy the kit and the samples into your own mods, change them, publish them, no credit needed.
+
+That covers this repository only. Neon Dystopia itself, its art, sound, data and name are not part of it, and neither are the game's DLLs: `build.sh` references the ones from your own install.
