@@ -1,0 +1,12 @@
+{
+  "salvage": {
+    "stim": {
+      "name": "Stimulant",
+      "desc": "Rend de la vie et beaucoup d'endurance pendant 4 secondes."
+    },
+    "scrap_plasma": {
+      "name": "Pistolet à plasma de récup",
+      "desc": "Remonté avec des pièces de récup, sans le limiteur. Plus lent, et gourmand en endurance."
+    }
+  }
+}

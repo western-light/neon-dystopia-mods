@@ -1,0 +1,9 @@
+{
+  "id": "salvage",
+  "name": "Salvage",
+  "version": "1.0.0",
+  "authors": ["Western Light Studio"],
+  "description": "Adds a rebuilt plasma gun and a stim pickup to shops and chests, and gives the stock Plasma Gun one more point of damage.",
+  "gameVersion": ">=0.0.700",
+  "scope": "gameplay"
+}

@@ -1,0 +1,12 @@
+{
+  "salvage": {
+    "stim": {
+      "name": "Stim",
+      "desc": "Restores health and a lot of stamina for 4 seconds."
+    },
+    "scrap_plasma": {
+      "name": "Scrap Plasma Gun",
+      "desc": "Rebuilt from parts with the limiter left out. Slower, and heavy on stamina."
+    }
+  }
+}

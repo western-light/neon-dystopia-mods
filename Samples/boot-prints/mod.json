@@ -1,0 +1,9 @@
+{
+  "id": "boot-prints",
+  "name": "Boot Prints",
+  "version": "1.0.0",
+  "authors": ["Western Light Studio"],
+  "description": "Wet footprints leave boot treads instead of bare feet.",
+  "gameVersion": ">=0.0.700",
+  "scope": "client"
+}

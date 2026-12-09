@@ -1,0 +1,10 @@
+{
+  "id": "more-tips",
+  "name": "More Tips",
+  "version": "1.0.0",
+  "authors": ["Western Light Studio"],
+  "description": "Brings the death screen tip back when mods hide it, adds a few tips of its own, and a /tip chat command.",
+  "gameVersion": ">=0.0.700",
+  "scope": "gameplay",
+  "assemblies": ["MoreTips.dll"]
+}

@@ -1,0 +1,4 @@
+{
+  "patch": "Combat/Weapons/PlasmaGun",
+  "set": { "minDamage": 7, "maxDamage": 13 }
+}

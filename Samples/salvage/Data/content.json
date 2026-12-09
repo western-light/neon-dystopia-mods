@@ -1,0 +1,62 @@
+[
+  {
+    "create": "NeonDystopia.Players.PeriodicBuffDefinition",
+    "from": "Combat/Buffs/regen",
+    "path": "Combat/Buffs/salvage.stim",
+    "values": {
+      "buffId": "salvage.stim",
+      "displayName": { "key": "salvage.stim.name" },
+      "duration": 4,
+      "amountPerTick": 3,
+      "staminaAmountPerTick": 20
+    }
+  },
+  {
+    "create": "NeonDystopia.Players.BuffPickableObject",
+    "from": "Combat/Buffs/Pickables/regen_loot",
+    "path": "Combat/Buffs/Pickables/salvage.stim_loot",
+    "values": {
+      "contentId": "salvage.stim_loot",
+      "displayName": { "key": "salvage.stim.name" },
+      "description": { "key": "salvage.stim.desc" },
+      "buff": "Combat/Buffs/salvage.stim",
+      "price": 12,
+      "treasureSpawnProbability": {
+        "minFloor": 2,
+        "probability": 0.3,
+        "probabilityIncreasePerFloor": 0.02,
+        "floorThresholdForMaxProbability": 8,
+        "decreaseAfterMaxProbability": 0.05
+      }
+    }
+  },
+  {
+    "create": "NeonDystopia.Players.WeaponObject",
+    "from": "Combat/Weapons/PlasmaGun",
+    "path": "Combat/Weapons/salvage.scrap_plasma",
+    "values": {
+      "contentId": "salvage.scrap_plasma",
+      "displayName": { "key": "salvage.scrap_plasma.name" },
+      "description": { "key": "salvage.scrap_plasma.desc" },
+      "price": 45,
+      "minDamage": 11,
+      "maxDamage": 19,
+      "fireRate": 0.8,
+      "staminaCost": 14,
+      "storeSpawnProbability": {
+        "minFloor": 2,
+        "probability": 0.25,
+        "probabilityIncreasePerFloor": 0.02,
+        "floorThresholdForMaxProbability": 8,
+        "decreaseAfterMaxProbability": 0.05
+      },
+      "treasureSpawnProbability": {
+        "minFloor": 3,
+        "probability": 0.15,
+        "probabilityIncreasePerFloor": 0.02,
+        "floorThresholdForMaxProbability": 8,
+        "decreaseAfterMaxProbability": 0.05
+      }
+    }
+  }
+]
