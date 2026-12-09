@@ -41,7 +41,7 @@
       "price": 45,
       "minDamage": 11,
       "maxDamage": 19,
-      "fireRate": 0.8,
+      "fireRate": 0.4,
       "staminaCost": 14,
       "storeSpawnProbability": {
         "minFloor": 2,
