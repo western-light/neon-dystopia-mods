@@ -48,7 +48,7 @@ The `id` is 2 to 48 characters (lowercase letters, digits, `_`, `-`). Pick it ca
 
 `scope` is `gameplay` (the default) or `client`. More on that in [Multiplayer](#multiplayer).
 
-`gameVersion` accepts `*`, `=1.0.0`, `>=0.0.700`, `<1.0.0`, `^1.2.0` and `~1.2.0`. Outside the range, the game won't load the mod.
+`gameVersion` accepts `*`, `=1.0.0`, `>=0.0.700`, `<1.0.0`, `^1.2.0` and `~1.2.0`. Outside the range, the game won't load the mod. The game's version is the one in its menus; the letter at the end of a beta's (`0.1.47b`) is ignored.
 
 Optional fields:
 
