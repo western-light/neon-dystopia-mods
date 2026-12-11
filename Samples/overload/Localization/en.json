@@ -1,0 +1,12 @@
+{
+  "overload": {
+    "discharge": {
+      "name": "Discharge",
+      "desc": "Super: after a short charge, strikes every enemy around and throws them back. Needs an enemy in reach."
+    },
+    "live_wire": {
+      "name": "Live Wire",
+      "desc": "Per rank: an enemy that hits you takes 1 damage, at most once every half second."
+    }
+  }
+}

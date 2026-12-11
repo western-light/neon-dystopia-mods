@@ -1,0 +1,10 @@
+{
+  "id": "overload",
+  "name": "Overload",
+  "version": "1.0.0",
+  "authors": ["Western Light Studio"],
+  "description": "Vector trades Single Flash for a discharge that strikes everything around, and Long Sword for armor that shocks back.",
+  "gameVersion": ">=0.1.48",
+  "scope": "gameplay",
+  "assemblies": ["Overload.dll"]
+}

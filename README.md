@@ -1,6 +1,6 @@
 # Neon Dystopia mods
 
-Everything you need to make mods for Neon Dystopia: this guide, a small Unity editor script, and four example mods.
+Everything you need to make mods for Neon Dystopia: this guide, a small Unity editor script, and five example mods.
 
 If you just want to see a mod working, copy `Samples/boot-prints` into your `Mods` folder (see below), open the game, turn it on in the **Mods** screen and restart. Footprints in puddles now look like boot treads.
 
@@ -14,6 +14,7 @@ A mod is a folder with a `mod.json` in it. The game picks mods up from:
   - Linux: `~/.config/unity3d/Western Light Studio/Neon Dystopia`
   - macOS: `~/Library/Application Support/Western Light Studio/Neon Dystopia`
 - Steam Workshop items you're subscribed to
+- mods installed from mod.io, in the game's Mods screen
 
 Mods are loaded once, at startup. Turning one on or off takes a restart.
 
@@ -56,6 +57,7 @@ Optional fields:
 - `loadAfter`: ids of mods that should load before yours if they're installed
 - `assemblies`: which DLLs of `Assemblies/` to load. Without it, all of them are.
 - `workshopId`: you don't write this one. The game adds it the first time you publish, and uses it so players joining your lobby can download the mod.
+- `modioId`: the number of your mod's page on mod.io. You add this one yourself, see [Testing and publishing](#testing-and-publishing).
 
 ## Replacing art, sound and text files
 
@@ -220,6 +222,69 @@ public class MyMod : INeonMod
 - `AllModsLoaded`: an event raised once every mod is in
 - `Log`, `LogWarning`, `LogError`
 
+### Supers and skill nodes
+
+A gameplay mod can add its own supers and skill tree nodes, in two steps: a class in your DLL, then a few lines of JSON that put it in a character's tree.
+
+For a super, extend `CustomSuper`:
+
+```csharp
+public sealed class Discharge : CustomSuper
+{
+    public float radius = 4.5f;   // set from JSON
+
+    // Refuse the press and keep the gauge full.
+    public override bool CanStart(SuperCast cast) => cast.EnemiesWithin(cast.Position, radius).Count > 0;
+
+    // The super. Runs on the host.
+    public override IEnumerator Run(SuperCast cast)
+    {
+        yield return new WaitForSeconds(0.4f);
+        foreach (EnemyHealth enemy in cast.EnemiesWithin(cast.Position, radius))
+        {
+            cast.Show(0, cast.Position, enemy.transform.position);
+            cast.Hit(enemy, 3f);   // 3 times the weapon's max damage
+        }
+    }
+
+    // What everyone sees. Runs on every player's game, each time you call cast.Show.
+    public override void Show(PlayerSuper player, int cue, Vector2 from, Vector2 to) => TempestFx.Arc(from, to);
+}
+```
+
+The gauge charges with hits and kills. It's emptied when the super starts, and the super ends when `Run` does, or when the player dies.
+
+For a node, extend `SkillNodeMechanic` and override what you need:
+
+| Method | Runs on | When |
+|---|---|---|
+| `OwnerAttackBonus` | the player's game | an attack starts; return 0.2 for +20% damage, within the game's cap |
+| `OwnerDashed` | the player's game | the player dashes |
+| `ServerHitLanded` | the host | the player hits an enemy |
+| `ServerHitTaken` | the host | an enemy hits the player |
+
+Your object is shared by every player who has the node, so don't keep a player's cooldown or counter in its fields: put it in `use.State`. `use.Rank` is the rank they bought, and `use.Node` has the node's `amount`, `seconds` and `count`.
+
+Then, in `Data/`, create both and patch the tree:
+
+```json
+[
+  { "create": "MyMod.Discharge", "path": "Characters/Vector/my-mod.discharge", "values": { "radius": 5 } },
+  { "create": "MyMod.LiveWire", "path": "Characters/Vector/my-mod.live_wire" },
+  {
+    "patch": "Characters/Vector/SkillTree",
+    "set": {
+      "trunk[3].nodes[0]": { "super": "Characters/Vector/my-mod.discharge", "nameKey": "my-mod.discharge.name", "descriptionKey": "my-mod.discharge.desc" },
+      "trunk[2].nodes[0]": { "effect": "None", "mechanic": "Characters/Vector/my-mod.live_wire", "nameKey": "my-mod.live_wire.name", "descriptionKey": "my-mod.live_wire.desc" }
+    }
+  }
+]
+```
+
+A tree has a `trunk`, `branchA.tiers` and `branchB.tiers`, each a list of tiers counted from the bottom, starting at 0. The characters' folders are `Vector`, `Sherif` (Draid) and `Pirate` (Larmorik). `Samples/overload` is this example, complete.
+
+### Patches and DLLs
+
 Harmony patches are for gameplay mods only. Use the `0Harmony.dll` (2.3.3) that comes with the game, under `context.HarmonyId`. Don't call `UnpatchAll()` without an id: that would remove every other mod's patches too.
 
 The game won't load native plugins, DLLs named `NeonDystopia*` or `Assembly-CSharp`, or a DLL whose name is already taken.
@@ -232,7 +297,7 @@ If you build your mod on a machine without the game, each game version's own ass
 
 ## Multiplayer
 
-**Gameplay** mods have to match for everyone in a lobby: same id, same version, same files. The lobby lists them. When someone joins without one of them, the game offers to download it from the Workshop, checks it against the host's copy, and restarts into a profile just for that lobby. Their usual mod list is left alone.
+**Gameplay** mods have to match for everyone in a lobby: same id, same version, same files. The lobby lists them. When someone joins without one of them, the game offers to download it from the Workshop or mod.io, checks it against the host's copy, and restarts into a profile just for that lobby. Their usual mod list is left alone.
 
 **Client** mods (art, sound, translations) can differ from one player to the next and don't count for lobbies. They can't have `Data/`, network prefabs or patches, and their code is only supposed to register sprites, textures, audio, fonts and text.
 
@@ -244,6 +309,13 @@ With a gameplay mod, or any mod with code, progression goes to a separate save (
 - Launch the game with `-modsdev` to skip the permission prompt for your local mods.
 - `-nomods` starts the game without any mod. If the game closes while it's loading mods, the next launch skips them too.
 - To publish, open the Mods screen in the Steam version of the game and press **Publish** on your mod. The item stays hidden until you accept the Workshop agreement on its page.
+- To publish on mod.io, which is where players without Steam get their mods, zip the mod's folder and upload it on the game's mod.io page. The zip has to hold one mod. Tag it like the Workshop does: `Client` or `Gameplay`, plus `Contains code` and `Asset bundles` if they apply.
+
+To let Steam and Epic players join each other with your mod, publish the same files in both places, `mod.json` included:
+
+1. Publish on the Workshop from the game, which writes `workshopId` in your `mod.json`.
+2. Create the page on mod.io, and add its number as `"modioId": "123456"`.
+3. Update the Workshop item, and upload that same folder to mod.io.
 
 ## Samples
 
@@ -251,6 +323,7 @@ With a gameplay mod, or any mod with code, progression goes to a separate save (
 - `salvage` (gameplay): a weapon and a stim pickup created with `from`, a damage patch on the Plasma Gun, English and French text.
 - `flooded-depot` (gameplay, with a bundle): a short biome at the start of a run, with its own floor, walls and a wall pump, and an enemy copied from the game with new animations. It's a whole Unity project laid out as described above, and the mod itself is the `Mod/` folder. Only the Linux bundles are in the repository: on Windows or macOS, open the project with Unity 6000.6.4f1, add `NeonModKit.cs` to `Assets/Editor/` and build them.
 - `more-tips` (gameplay, with code): a `/tip` chat command and a Harmony patch that puts a tip back on the death screen, with text read through `L.Get`. It's a gameplay mod only because patching the game's code requires it.
+- `overload` (gameplay, with code): a super and a skill node for Vector, with their JSON and text. Needs game version 0.1.48. Compile it with its `build.sh`.
 
 ## License
 

@@ -1,0 +1,36 @@
+[
+  {
+    "create": "Overload.Discharge",
+    "path": "Characters/Vector/overload.discharge",
+    "values": {
+      "nameKey": "overload.discharge.name",
+      "descriptionKey": "overload.discharge.desc",
+      "chargeSeconds": 0.4,
+      "radius": 4.5,
+      "weaponFactor": 3,
+      "knockback": 8
+    }
+  },
+  {
+    "create": "Overload.LiveWire",
+    "path": "Characters/Vector/overload.live_wire"
+  },
+  {
+    "patch": "Characters/Vector/SkillTree",
+    "set": {
+      "trunk[3].nodes[0]": {
+        "nameKey": "overload.discharge.name",
+        "descriptionKey": "overload.discharge.desc",
+        "super": "Characters/Vector/overload.discharge"
+      },
+      "trunk[2].nodes[0]": {
+        "nameKey": "overload.live_wire.name",
+        "descriptionKey": "overload.live_wire.desc",
+        "effect": "None",
+        "mechanic": "Characters/Vector/overload.live_wire",
+        "amount": 1,
+        "seconds": 0.5
+      }
+    }
+  }
+]

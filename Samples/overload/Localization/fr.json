@@ -1,0 +1,12 @@
+{
+  "overload": {
+    "discharge": {
+      "name": "Décharge",
+      "desc": "Super : après une courte charge, foudroie tous les ennemis autour et les repousse. Il faut un ennemi à portée."
+    },
+    "live_wire": {
+      "name": "Fil dénudé",
+      "desc": "Par rang : un ennemi qui te touche subit 1 dégât, au plus une fois par demi-seconde."
+    }
+  }
+}
