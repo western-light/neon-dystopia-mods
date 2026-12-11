@@ -12,3 +12,6 @@ Samples/*/Packages/packages-lock.json
 Samples/*/ProjectSettings/*
 !Samples/*/ProjectSettings/ProjectVersion.txt
 !Samples/*/ProjectSettings/TagManager.asset
+Samples/*/Mod/Bundles/StandaloneWindows64/
+Samples/*/Mod/Bundles/StandaloneOSX/
+Samples/*/Mod/Bundles/Linux64/
